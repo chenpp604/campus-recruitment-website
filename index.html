@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园招聘网</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav style="display: flex; align-items: center;">
+            <span style="color: white; font-size: 2.5rem; margin-right: 20px;">澳门科技大学校园招聘  ｜</span>
+            <ul style="display: flex; align-items: center; list-style: none; margin: 0; padding: 0;">
+                <li><a href="/">首页</a></li>
+                <li><a href="job_list.html">职位列表</a></li>
+                
+                <li><a href="companies.html">参与企业</a></li>
+                
+                <li id="personal-center-link" style="display: none;"><a href="personal_center.html">个人中心</a></li>
+            </ul>
+           
+            <a href="javascript:void(0)" id="register-link" class="btn register-btn login-btn" style="margin-left: auto; display: block;">注册</a>
+            
+            <a href="javascript:void(0)" id="login-link" class="btn login-btn" style="display: block;">登录</a>
+            
+            <span id="welcome-message" style="display: none; color: white; margin-left: auto;">欢迎回来！</span>
+        </nav>
+    </header>
+
+    
+    <main>
+        <section class="hero-section" style="height: 100vh;">
+            <section class="hero">
+                <h1>2025年校园秋招</h1>
+                <p>R101 5月9号 - 5月13号</p>
+                
+            </section>
+        </section>
+        <section class="job-section" style="height: 100vh;">
+            <section class="job-list">
+                
+                <div class="job-scroll-container">
+                    <div class="job-card">
+                        <h3>软件工程师</h3>
+                        <p>公司名称：xxx</p>
+                        <p>工作地点：北京</p>
+                        
+                        <a href="#" class="btn">投递简历</a>
+                    </div>
+                    
+                    <div class="job-card">
+                        <h3>数据分析师</h3>
+                        <p>公司名称：YYY 科技</p>
+                        <p>工作地点：上海</p>
+                        
+                        <a href="#" class="btn">投递简历</a>
+                    </div>
+                    <div class="job-card">
+                        <h3>产品经理</h3>
+                        <p>公司名称：ZZZ 集团</p>
+                        <p>工作地点：深圳</p>
+                        
+                        <a href="#" class="btn">投递简历</a>
+                    </div>
+                    
+                    <div class="job-card">
+                        <h3>前端开发工程师</h3>
+                        <p>公司名称：AAA 科技</p>
+                        <p>工作地点：广州</p>
+                        
+                        <a href="#" class="btn">投递简历</a>
+                    </div>
+                    <div class="job-card">
+                        <h3>后端开发工程师</h3>
+                        <p>公司名称：BBB 集团</p>
+                        <p>工作地点：成都</p>
+                        
+                        <a href="#" class="btn">投递简历</a>
+                    </div>
+                    <div class="job-card">
+                        <h3>测试工程师</h3>
+                        <p>公司名称：CCC 科技</p>
+                        <p>工作地点：杭州</p>
+                        
+                        <a href="#" class="btn">投递简历</a>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+    
+    <script src="js/script.js"></script>
+    
+    <div id="register-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="register-close">&times;</span>
+            <h2>学生注册</h2>
+            <form id="register-form">
+                <input type="text" id="register-username" placeholder="用户名" required>
+                <input type="password" id="register-password" placeholder="密码" required>
+                <button type="submit">注册</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>学生登录</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="用户名" required>
+                <input type="password" id="login-password" placeholder="密码" required>
+                <button type="submit">登录</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('register-link').addEventListener('click', function() {
+            document.getElementById('register-modal').style.display = 'block';
+        });
+
+        document.getElementById('register-close').addEventListener('click', function() {
+            document.getElementById('register-modal').style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            const registerModal = document.getElementById('register-modal');
+            if (event.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('load', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const personalCenterLink = document.getElementById('personal-center-link');
+            const registerLink = document.getElementById('register-link');
+            const loginLink = document.getElementById('login-link');
+            const welcomeMessage = document.getElementById('welcome-message');
+
+            if (isLoggedIn === 'true') {
+                personalCenterLink.style.display = 'block';
+                registerLink.style.display = 'none';
+                loginLink.style.display = 'none';
+                welcomeMessage.style.display = 'block';
+            } else {
+                personalCenterLink.style.display = 'none';
+                registerLink.style.display = 'block';
+                loginLink.style.display = 'block';
+                welcomeMessage.style.display = 'none';
+            }
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value.trim();
+            const password = document.getElementById('register-password').value;
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ username, password })
+                });
+                const data = await response.json();
+                alert(data.message || (response.ok ? '注册成功' : '注册失败'));
+
+                if (response.ok) {
+                    document.getElementById('register-username').value = '';
+                    document.getElementById('register-password').value = '';
+                    document.getElementById('register-modal').style.display = 'none';
+                }
+            } catch (error) {
+                alert('注册失败，请稍后重试。');
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const loginModal = document.getElementById('login-modal');
+            const personalCenterLink = document.getElementById('personal-center-link');
+            const registerLink = document.getElementById('register-link');
+            const loginLink = document.getElementById('login-link');
+            const welcomeMessage = document.getElementById('welcome-message');
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ username, password })
+                });
+                const data = await response.json();
+                alert(data.message || (response.ok ? '登录成功' : '登录失败'));
+
+                if (response.ok) {
+                    loginModal.style.display = 'none';
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', username);
+                    personalCenterLink.style.display = 'block';
+                    registerLink.style.display = 'none';
+                    loginLink.style.display = 'none';
+                    welcomeMessage.style.display = 'block';
+                }
+            } catch (error) {
+                alert('登录失败，请稍后重试。');
+            }
+        });
+    </script>
+    
+    <footer>
+        <p>&copy; web作业陈亮臣.</p>
+    </footer>
+
+    <script>
+        const scrollContainer = document.querySelector('.job-scroll-container');
+        let scrollInterval;
+
+        function startScrolling() {
+            scrollInterval = setInterval(() => {
+                scrollContainer.scrollLeft += 1;
+                if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth - scrollContainer.clientWidth) {
+                    scrollContainer.scrollLeft = 0;
+                }
+            }, 20);
+        }
+
+        function stopScrolling() {
+            clearInterval(scrollInterval);
+        }
+
+        scrollContainer.addEventListener('mouseenter', stopScrolling);
+        scrollContainer.addEventListener('mouseleave', startScrolling);
+
+        startScrolling();
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>参与企业</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <script>
+        fetch('navbar.html')
+          .then(response => response.text())
+          .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+                
+                const isLoggedIn = localStorage.getItem('isLoggedIn');
+                const personalCenterLink = document.getElementById('personal-center-link');
+                const registerLink = document.getElementById('register-link');
+                const loginLink = document.getElementById('login-link');
+                const welcomeMessage = document.getElementById('welcome-message');
+
+                if (isLoggedIn === 'true') {
+                    personalCenterLink.style.display = 'block';
+                    registerLink.style.display = 'none';
+                    loginLink.style.display = 'none';
+                    welcomeMessage.style.display = 'block';
+                } else {
+                    personalCenterLink.style.display = 'none';
+                    registerLink.style.display = 'block';
+                    loginLink.style.display = 'block';
+                    welcomeMessage.style.display = 'none';
+                }
+            });
+    </script>
+    
+    <main>
+        <section class="company-section">
+            <div class="company-scroll-container">
+                
+                <div class="company-card">
+                    <h3>A-01 澳娛綜合度假股份有限公司</h3>
+                    
+                    <a href="company_a01.html" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-02 葡京酒店</h3>
+                    
+                    <a href="company_a02.html" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-03 銀河娛樂集團</h3>
+                    
+                    <a href="company_a03.html" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-04 永利渡假村（澳門）股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-05 金沙中國有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-06 澳門四季酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-07 美高梅</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-08 澳門新濠影滙W酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-09 JC人力資源顧問有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-10 澳門凱旋門</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-11 澳門葡京人</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-12 新濠博亞娛樂</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-13 華僑銀行（澳門）股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-14 澳門國際機場專營股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>A-15 網龍網絡控股有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+
+                
+                <div class="company-card">
+                    <h3>B-10 科達有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>B-11 澳門世界貿易中心仲裁中心</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>B-12 澳門婦女聯合總會</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>B-13 澳門歸僑總會</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+
+                
+                <div class="company-card">
+                    <h3>C-01 澳門中銀</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-02 大西洋銀行</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-03 中國工商銀行（澳門）股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-04 澳門國際銀行股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-05 滙業銀行股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-06 澳門發展銀行</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-07 滴灌通（澳門）金融資產交易所股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-08 澳門通股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-09 澳門極易付股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-10 中原證券股份有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>C-11 天職澳門會計師事務所</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+
+                
+                <div class="company-card">
+                    <h3>D-01 澳門JW萬豪酒店及澳門麗思卡爾頓酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-02 澳門君悅酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-03 澳門皇冠假日酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-04 英皇娛樂酒店（澳門）有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-05 皇家金堡酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-06 十六浦管理有限公司</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-07 澳門雅辰酒店及鷺環海天度假酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-08 麗景灣藝術酒店</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+                <div class="company-card">
+                    <h3>D-09 澳門怡和餐飲集團</h3>
+                    <a href="#" class="btn">查看详情</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    
+    <footer>
+        <p>&copy; web作业陈亮臣.</p>
+    </footer>
+</body>
+</html>

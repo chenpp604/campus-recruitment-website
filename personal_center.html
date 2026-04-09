@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 5cm auto 20px; 
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+            border: 1px solid #030303;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h2 {
+            margin-top: 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+    
+        .modal-content {
+            background-color: #0f0f0f;
+            margin: 20% auto; 
+            padding: 20px;
+            border: 1px solid #070606;
+            width: 30%;
+        }
+    
+        .close {
+            color: #0b0a0a;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+    
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <script>
+        fetch('navbar.html')
+          .then(response => response.text())
+          .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+            });
+    </script>
+
+    <div class="container">
+        
+        <div class="section">
+            <h2>个人信息</h2>
+            <p><strong>用户名:</strong> <span id="username"></span></p>
+            <p><strong>邮箱:</strong> <span id="email">暂无</span></p>
+            <p><strong>联系电话:</strong> <span id="phone">暂无</span></p>
+            <button onclick="editProfile()">编辑信息</button>
+        </div>
+
+        
+        <div class="section">
+            <h2>简历管理</h2>
+            <p>当前简历状态: <span id="resume-status">未上传</span></p>
+            <button onclick="uploadResume()">上传简历</button>
+            <button onclick="downloadResume()">下载简历</button>
+        </div>
+
+        <div class="section">
+            <h2>投递记录</h2>
+            <table id="application-table">
+                <thead>
+                    <tr>
+                        <th>职位名称</th>
+                        <th>公司名称</th>
+                        <th>投递时间</th>
+                        <th>状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    
+    <div id="edit-profile-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditProfileModal()">&times;</span>
+            <h2>编辑个人信息</h2>
+            <form id="edit-profile-form">
+                <label for="new-username">用户名:</label>
+                <input type="text" id="new-username" required><br>
+                <label for="new-email">邮箱:</label>
+                <input type="email" id="new-email"><br>
+                <label for="new-phone">联系电话:</label>
+                <input type="tel" id="new-phone"><br>
+                <button type="submit">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        
+        window.addEventListener('load', function() {
+            const username = localStorage.getItem('username');
+            if (username) {
+                document.getElementById('username').textContent = username;
+            }
+        });
+
+        
+        function editProfile() {
+            const modal = document.getElementById('edit-profile-modal');
+            const username = localStorage.getItem('username');
+            const email = document.getElementById('email').textContent;
+            const phone = document.getElementById('phone').textContent;
+        
+            document.getElementById('new-username').value = username;
+            document.getElementById('new-email').value = email === '暂无' ? '' : email;
+            document.getElementById('new-phone').value = phone === '暂无' ? '' : phone;
+        
+            modal.style.display = 'block';
+        }
+    
+        
+        function closeEditProfileModal() {
+            const modal = document.getElementById('edit-profile-modal');
+            modal.style.display = 'none';
+        }
+    
+        
+        document.getElementById('edit-profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newUsername = document.getElementById('new-username').value;
+            const newEmail = document.getElementById('new-email').value;
+            const newPhone = document.getElementById('new-phone').value;
+    
+            localStorage.setItem('username', newUsername);
+            document.getElementById('username').textContent = newUsername;
+            document.getElementById('email').textContent = newEmail || '暂无';
+            document.getElementById('phone').textContent = newPhone || '暂无';
+    
+            closeEditProfileModal();
+        });
+    
+        
+        function uploadResume() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.pdf,.doc,.docx';
+            fileInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        localStorage.setItem('resume', e.target.result);
+                        document.getElementById('resume-status').textContent = '已上传';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            fileInput.click();
+        }
+    
+        
+        function downloadResume() {
+            const resumeData = localStorage.getItem('resume');
+            if (resumeData) {
+                const link = document.createElement('a');
+                link.href = resumeData;
+                link.download = 'resume.pdf';
+                link.click();
+            } else {
+                alert('请先上传简历');
+            }
+        }
+    
+        
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'job_application') {
+                const { jobTitle, companyName } = event.data;
+                const applications = JSON.parse(localStorage.getItem('applications')) || [];
+                const newApplication = {
+                    jobTitle,
+                    companyName,
+                    applicationDate: new Date().toLocaleDateString(),
+                    status: '待审核'
+                };
+                applications.push(newApplication);
+                localStorage.setItem('applications', JSON.stringify(applications));
+    
+                
+                const tableBody = document.getElementById('application-table').getElementsByTagName('tbody')[0];
+                const row = tableBody.insertRow();
+                row.insertCell(0).textContent = jobTitle;
+                row.insertCell(1).textContent = companyName;
+                row.insertCell(2).textContent = newApplication.applicationDate;
+                row.insertCell(3).textContent = newApplication.status;
+            }
+        });
+    
+        
+        window.addEventListener('load', function() {
+            const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+            const tableBody = document.getElementById('application-table').getElementsByTagName('tbody')[0];
+
+            applications.forEach(app => {
+                const newRow = tableBody.insertRow(-1);
+                newRow.insertCell(0).textContent = app.jobTitle;
+                newRow.insertCell(1).textContent = app.companyName;
+                newRow.insertCell(2).textContent = app.applicationDate;
+                newRow.insertCell(3).textContent = app.status;
+            });
+        });
+    
+        
+        window.addEventListener('load', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                window.location.href = '/';
+            }
+        });
+    </script>
+    <script>
+        
+        window.addEventListener('load', function() {
+            const resumeData = localStorage.getItem('resume');
+            if (resumeData) {
+                document.getElementById('resume-status').textContent = '已上传';
+            } else {
+                document.getElementById('resume-status').textContent = '未上传';
+            }
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘信息列表</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+                const isLoggedIn = localStorage.getItem('isLoggedIn');
+                const personalCenterLink = document.getElementById('personal-center-link');
+                const registerLink = document.getElementById('register-link');
+                const loginLink = document.getElementById('login-link');
+                const welcomeMessage = document.getElementById('welcome-message');
+
+                if (!personalCenterLink || !registerLink || !loginLink || !welcomeMessage) {
+                    return;
+                }
+
+                if (isLoggedIn === 'true') {
+                    personalCenterLink.style.display = 'block';
+                    registerLink.style.display = 'none';
+                    loginLink.style.display = 'none';
+                    welcomeMessage.style.display = 'block';
+                } else {
+                    personalCenterLink.style.display = 'none';
+                    registerLink.style.display = 'block';
+                    loginLink.style.display = 'block';
+                    welcomeMessage.style.display = 'none';
+                }
+            });
+    </script>
+    <main>
+        <h1>招聘信息列表</h1>
+        <div class="filter-container">
+            <label for="college-filter" style="color: white; margin-right: 10px;">按学院筛选：</label>
+            <select id="college-filter">
+                <option value="">全部学院</option>
+                <option value="创新工程学院">创新工程学院</option>
+                <option value="商学院">商学院</option>
+                <option value="酒店旅游管理学院">酒店旅游管理学院</option>
+                <option value="国际学院">国际学院</option>
+                <option value="博雅学院">博雅学院</option>
+            </select>
+        </div>
+        <div class="job-list-container">
+            
+            <div class="job-card" data-college="创新工程学院">
+                <h3>人工智能算法工程师</h3>
+                <p>公司名称：AI Visionaries</p>
+                <p>薪资报酬：25k - 35k</p>
+                <p>学院要求：创新工程学院（计算机相关专业）</p>
+                <a href="#" class="btn apply-btn" data-job-title="人工智能算法工程师" data-company-name="AI Visionaries">一键投递</a>
+            </div>
+            <div class="job-card" data-college="创新工程学院">
+                <h3>大数据分析师</h3>
+                <p>公司名称：Data Giants</p>
+                <p>薪资报酬：22k - 32k</p>
+                <p>学院要求：创新工程学院（计算机相关专业）</p>
+                
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+    
+            
+            <div class="job-card" data-college="商学院">
+                <h3>品牌策划经理</h3>
+                <p>公司名称：Brand Masters</p>
+                <p>薪资报酬：18k - 28k</p>
+                <p>学院要求：商学院</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+            <div class="job-card" data-college="商学院">
+                <h3>供应链专员</h3>
+                <p>公司名称：Supply Chain Pros</p>
+                <p>薪资报酬：16k - 26k</p>
+                <p>学院要求：商学院</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+    
+            
+            <div class="job-card" data-college="酒店旅游管理学院">
+                <h3>会展项目经理</h3>
+                <p>公司名称：Event Innovators</p>
+                <p>薪资报酬：13k - 21k</p>
+                <p>学院要求：酒店旅游管理学院</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+            <div class="job-card" data-college="酒店旅游管理学院">
+                <h3>旅游线路规划师</h3>
+                <p>公司名称：Travel Designers</p>
+                <p>薪资报酬：14k - 22k</p>
+                <p>学院要求：酒店旅游管理学院</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+    
+            
+            <div class="job-card" data-college="国际学院">
+                <h3>跨境电商运营专员</h3>
+                <p>公司名称：Global Sellers</p>
+                <p>薪资报酬：15k - 23k</p>
+                <p>学院要求：国际学院（外语相关专业）</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+            <div class="job-card" data-college="国际学院">
+                <h3>外事接待专员</h3>
+                <p>公司名称：Diplomatic Services</p>
+                <p>薪资报酬：14k - 22k</p>
+                <p>学院要求：国际学院（外语相关专业）</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+    
+            
+            <div class="job-card" data-college="博雅学院">
+                <h3>酒店客户关系专员</h3>
+                <p>公司名称：Hospitality Experts</p>
+                <p>薪资报酬：11k - 19k</p>
+                <p>学院要求：博雅学院（酒店服务相关专业）</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+            <div class="job-card" data-college="博雅学院">
+                <h3>酒店培训讲师</h3>
+                <p>公司名称：Training Masters</p>
+                <p>薪资报酬：12k - 20k</p>
+                <p>学院要求：博雅学院（酒店服务相关专业）</p>
+                <a href="#" class="btn apply-btn">一键投递</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; web作业陈亮臣.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedCollege = urlParams.get('college');
+            const jobCards = document.querySelectorAll('.job-card');
+
+            jobCards.forEach(card => {
+                const cardCollege = card.getAttribute('data-college');
+                if (!selectedCollege || cardCollege === selectedCollege) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const filterSelect = document.getElementById('college-filter');
+            if (filterSelect && selectedCollege) {
+                filterSelect.value = selectedCollege;
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterSelect = document.getElementById('college-filter');
+            if (filterSelect) {
+                filterSelect.addEventListener('change', function() {
+                    const selectedCollege = this.value;
+                    if (selectedCollege) {
+                        window.location.href = `job_list.html?college=${encodeURIComponent(selectedCollege)}`;
+                    } else {
+                        window.location.href = 'job_list.html';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.apply-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('投递成功！');
+                    const card = button.closest('.job-card');
+                    if (!card) {
+                        return;
+                    }
+
+                    const jobTitle = button.dataset.jobTitle || card.querySelector('h3').textContent;
+                    const companyName = card.querySelector('p:nth-of-type(1)').textContent.replace('公司名称：', '');
+                    const applicationDate = new Date().toLocaleDateString();
+                    const status = '待处理';
+
+                    const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                    applications.push({
+                        jobTitle,
+                        companyName,
+                        applicationDate,
+                        status
+                    });
+                    localStorage.setItem('applications', JSON.stringify(applications));
+
+                    window.open('personal_center.html', '_blank');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
